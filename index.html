@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometría Divertida</title>
+    
+    <!-- Cargamos Tailwind CSS mediante CDN (Ideal para no usar constructores) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de la paleta de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'oklch(1 0 0)',
+                        foreground: 'oklch(0.145 0 0)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos locales para las animaciones (scroll, rebotes) -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col font-sans">
+    
+    <!-- Cabecera de la Aplicación -->
+    <header class="bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 text-white py-4 px-6 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight drop-shadow-md">
+                📐 Geometría Divertida
+            </h1>
+            <p class="text-sm sm:text-base opacity-90 mt-1">
+                ¡Aprende geometría jugando! (Versión Vanilla JS)
+            </p>
+        </div>
+    </header>
+
+    <!-- Barra de Pestañas Dinámica (Se generará desde JS) -->
+    <div class="w-full max-w-4xl mx-auto mt-4 px-2">
+        <div id="tabs-container" class="flex flex-wrap items-center justify-center p-1 bg-gray-100 rounded-xl overflow-x-auto gap-2">
+            <!-- Las pestañas se insertan aquí con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Contenedor Principal de Actividades -->
+    <main class="flex-1 py-4 px-2 w-full max-w-4xl mx-auto">
+        
+        <!-- Zona donde inyectaremos las vistas -->
+        <div id="activity-container" class="min-h-[400px]">
+            <div class="flex flex-col items-center justify-center py-20 gap-4">
+                <div class="text-6xl animate-bounce">📐</div>
+                <p class="text-xl font-bold text-gray-500 animate-pulse">Cargando actividad...</p>
+            </div>
+        </div>
+
+        <!-- Vocabulario (Fijo en la parte baja del main) -->
+        <div class="mt-6">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100 relative overflow-hidden">
+                <div class="absolute -right-4 -top-4 text-6xl opacity-5">📖</div>
+                <h3 class="font-bold text-lg text-orange-600 mb-3 flex items-center gap-2">
+                    <span>📚</span> Mi Diccionario Geométrico
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="bg-orange-50 p-2 rounded flex flex-col group hover:bg-orange-100 transition-colors cursor-default">
+                        <span class="font-bold text-orange-700 text-sm">Vértice</span>
+                        <span class="text-xs text-orange-600/80 mt-1 group-hover:text-orange-700">El punto donde se unen dos lados. ¡Es una esquina!</span>
+                    </div>
+                    <div class="bg-orange-50 p-2 rounded flex flex-col group hover:bg-orange-100 transition-colors cursor-default">
+                        <span class="font-bold text-orange-700 text-sm">Lado</span>
+                        <span class="text-xs text-orange-600/80 mt-1 group-hover:text-orange-700">La línea recta que forma una figura cerrada.</span>
+                    </div>
+                    <div class="bg-orange-50 p-2 rounded flex flex-col group hover:bg-orange-100 transition-colors cursor-default">
+                        <span class="font-bold text-orange-700 text-sm">Ángulo</span>
+                        <span class="text-xs text-orange-600/80 mt-1 group-hover:text-orange-700">La apertura entre dos lados que se tocan en un vértice.</span>
+                    </div>
+                    <div class="bg-orange-50 p-2 rounded flex flex-col group hover:bg-orange-100 transition-colors cursor-default">
+                        <span class="font-bold text-orange-700 text-sm">Polígono</span>
+                        <span class="text-xs text-orange-600/80 mt-1 group-hover:text-orange-700">Una figura plana cerrada formada por líneas rectas.</span>
+                    </div>
+                    <div class="bg-orange-50 p-2 rounded flex flex-col group hover:bg-orange-100 transition-colors cursor-default">
+                        <span class="font-bold text-orange-700 text-sm">Perímetro</span>
+                        <span class="text-xs text-orange-600/80 mt-1 group-hover:text-orange-700">La medida del borde exterior de una figura. Sumamos los lados.</span>
+                    </div>
+                    <div class="bg-orange-50 p-2 rounded flex flex-col group hover:bg-orange-100 transition-colors cursor-default">
+                        <span class="font-bold text-orange-700 text-sm">Área</span>
+                        <span class="text-xs text-orange-600/80 mt-1 group-hover:text-orange-700">El espacio o superficie que rellena el interior de la figura.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-800 text-gray-300 text-center py-4 mt-auto">
+        <p class="text-sm">
+            🎓 Hecho con ❤️ para aprender geometría
+        </p>
+    </footer>
+
+    <!-- Carga de Scripts del Sistema (El orden es importante) -->
+    
+    <!-- 1. Sistema central: utilidades y renderizado -->
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- 2. Actividades individuales (cada una se auto-registra en el sistema) -->
+    <script src="js/activities/shapes.js"></script>
+    <script src="js/activities/sides.js"></script>
+    <script src="js/activities/ruler.js"></script>
+    <script src="js/activities/angles.js"></script>
+    <script src="js/activities/dots.js"></script>
+    <script src="js/activities/area.js"></script>
+
+</body>
+</html>
